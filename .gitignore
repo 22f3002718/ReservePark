@@ -1,0 +1,12 @@
+# Local virtualenv
+venv/
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+# SQLite DB
+instance/*.sqlite3
+# Editor folders
+.vscode/
+.idea/
+.DS_Store

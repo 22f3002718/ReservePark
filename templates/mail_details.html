@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Monthly Parking Activity Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .summary {
+            background-color: #f4f4f4;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Monthly Parking Activity Report</h2>
+    <p>Hello {{ data['username'] }},</p>
+    <p>Here is your parking activity summary for this month:</p>
+
+    <div class="summary">
+        <h3>Summary</h3>
+        <p><strong>Total Reservations:</strong> {{ data['total_reservations'] }}</p>
+        <p><strong>Total Amount Spent:</strong> ₹{{ data['total_cost'] }}</p>
+        <p><strong>Most Used Parking Lot:</strong> {{ data['most_used_lot'] }}</p>
+    </div>
+
+    <h3>Reservation Details</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>Parking Lot</th>
+                <th>Spot Number</th>
+                <th>Parking Time</th>
+                <th>Leaving Time</th>
+                <th>Cost (₹)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reservation in data['reservations'] %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ reservation['parking_lot'] }}</td>
+                <td>{{ reservation['spot_number'] }}</td>
+                <td>{{ reservation['parking_time'] }}</td>
+                <td>{{ reservation['leaving_time'] }}</td>
+                <td>{{ reservation['cost'] }}</td>
+                <td>{{ reservation['status'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p style="margin-top: 20px;">Thank you for using ReservePark - Your trusted parking management solution!</p>
+
+    <footer>
+        <p>© 2025 ReservePark | Vehicle Parking Management System</p>
+        <p>This is an automated report. Please do not reply to this email.</p>
+    </footer>
+</body>
+
+</html>
